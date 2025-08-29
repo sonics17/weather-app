@@ -1,0 +1,191 @@
+html {
+  font-size: 16px;
+}
+body {
+  background: #EEAECA;
+  background: linear-gradient(124deg, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
+  font-family: "Press Start 2P", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+img {
+  image-rendering: pixelated;
+}
+
+.container {
+  margin: 1rem 1.5rem;
+  min-width: 600px;
+  padding: 60px 40px;
+  border-radius: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 0 10px #526de4;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  width: 100%
+}
+
+.search input {
+  background-color: #e45291;
+  border: none;
+  padding: 0.7rem;
+  border-radius: 0.8rem;
+  flex-grow: 1;
+}
+
+.search input, .search input::placeholder {
+  font-family: "Press Start 2P", sans-serif;
+  color: aliceblue;
+  outline: none;
+  text-transform: uppercase;
+  font-size: 1rem;
+}
+
+.search input::placeholder {
+  opacity: 0.7;
+}
+
+.search input:focus {
+  box-shadow:  0 0 10px #e45291;;
+}
+.error-message {
+  flex: 1 0 100%;
+  width: 100%;
+  color: red;
+  font-size: 0.75rem;
+  text-align: center;
+  margin-top: 10px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;       
+}
+.hidden {
+  display: none;
+}
+
+.search button {
+  background-color: transparent;
+  border: none;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  outline: none;
+}
+.search img {
+  width: 2.5rem;
+  height: auto;
+}
+
+.weather {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  width: 100%;
+}
+.weather-icon {
+  width: 128px;
+}
+.temperature {
+  font-size: 3rem;
+}
+.city {
+  font-size: 2rem;
+  text-align: center;
+}
+.details {
+  width: 100%;
+  border-top: 2px dashed #526de4;
+}
+
+.details__item {
+  margin-top: 1.5rem;
+}
+
+
+.details__type {
+  display: flex;
+  align-items: end;
+  justify-content: start;
+  gap: 0.625rem;
+  margin-bottom: 0.7rem;
+}
+.details__type img {
+  width: 45px;
+}
+.details__value {
+  font-size: 1.5rem;
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0;
+  }
+}
+.flicker {
+  animation: flicker 1.5s infinite;
+}
+
+@media (max-width: 750px) {
+  .container {
+    min-width: unset;
+    width: 90vw;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    gap: 15px;
+  }
+  .temperature, 
+  .city, 
+  .details__type,
+  .details__value {
+    font-size: 1.2rem;
+  }
+  .details {
+    flex-wrap: wrap;
+  }
+  .details__item {
+    margin-top: 1rem;
+  }
+  .search input, .search input::placeholder {
+    font-size: 0.5rem;
+  }
+}
+@media (max-width: 460px) {
+  .temperature, 
+  .city, 
+  .details__type,
+  .details__value {
+    word-break: break-all;
+  }
+}
+
+@media (max-width: 380px) {
+  .search input {
+    width: 100%;
+  }
+}
+
+
